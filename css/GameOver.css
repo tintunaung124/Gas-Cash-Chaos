@@ -1,142 +1,161 @@
+/* The five game over pages, and Win.html (which adds GameWin.css).
+   Colours, lettering and the trip bar come from Dashboard.css. */
+
 body {
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px;
+    overflow: auto;
+    background: var(--sky);
 }
 
-.Background {
-    height: 100vh;
-    width: 100%;
-    position: relative;
-    overflow: hidden;
-    background-image: url('../images/GameBackground.png');
-    background-size: auto 100%;
-    background-repeat: no-repeat;
-    background-position: 0 0;
-}
-
-.Background::after {
+body::before {
     content: "";
-    position: absolute;
+    position: fixed;
     inset: 0;
-
-    background-color: rgba(255, 255, 255, 0.4);
-    z-index: 1;
-    pointer-events: none;
+    z-index: -1;
+    background: var(--scenery, url(../images/desert-sunset.svg)) center / cover;
 }
 
-.Background > * {
-    position: relative;
-    z-index: 2;
+/* whole picture on the left, what happened on the right */
+
+.Ending {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    width: min(100%, 1340px, (100vh - 60px) * 16 / 9 + 340px);
+    margin: auto;
+    overflow: hidden;
+    border: 4px solid var(--ink);
+    border-radius: 16px;
+    background: var(--ink);
+    box-shadow: 0 0 0 5px var(--cream), 0 0 0 9px var(--ink);
+    color: var(--cream);
 }
 
-.Container {
-    margin: 10px auto;
-    width: 80%;
-    height: 95vh;
-    background-image: url(../images/GalleryContainer.png);
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
+.EndingPicture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.EndingStory {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-    align-content: center;
-    padding: 50px 100px;
-    box-sizing: border-box;
-
-    position: absolute;
-    left: 10%;
-    z-index: 2;
-}
-
-.Container h1 {
+    padding: 24px;
+    border-left: 4px solid var(--cream);
     text-align: center;
-    font-size: 50px;
-    font-family: cursive, Arial, Helvetica, sans-serif, serif;
-    margin: -20px 0 -15px 0;
-
-    position: relative;
-    top: 2%;
-    z-index: 2;
 }
 
-.Container hr {
-    margin: 20px auto;
-    width: 85%;
-    border: 2px solid black;
-    border-radius: 10px;
-
-    position: relative;
-    top: 2%;
-    z-index: 2;
+.EndingStory h1 {
+    margin: 0;
+    color: var(--title, #ff5fb3);
+    font-size: 64px;
+    line-height: 0.92;
 }
 
-.Container p {
-    display: inline-block;
-
-    text-align: center;
+.Reason {
+    margin: 14px 0 26px;
+    color: var(--sky);
     font-size: 24px;
-    font-family: cursive, Arial, Helvetica, sans-serif, serif;
-    background-color: rgba(232, 167, 46, 0.8);
-    color: white;
-    border: 2px solid white;
-
-    position: absolute;
-    top: 27.7%;
-    left: 40%;
-    z-index: 3;
+    line-height: 1.15;
 }
 
-.Container .GameOverImage {
-    width: 60%;
-    height: auto;
+/* how far the trip got */
 
-    position: relative;
-    top: 1%;
-    left: 20%;
-    z-index: 2;
+.Ending .destination {
+    flex: none;
+    order: 0;
+    max-width: none;
+    padding: 16px 16px 10px;
+    font-size: 17px;
 }
 
-.MainMenuButton {
-    width: 190px;
-    height: 50px;
+.TripRoad { margin-top: 12px; }
 
-    position: absolute;
-    left: 50%;
-    bottom: 8%;
-
-    transform: translateX(-50%);
-
-    background: #ee6bb3;
-    border: 4px solid #2b1d1d;
-    border-radius: 10px;
-
-    color: #111;
-    font-size: 20px;
-    font-weight: bold;
-    font-family: cursive, Arial, sans-serif;
-
-    cursor: pointer;
-    z-index: 3;
+.EndingButtons {
+    display: grid;
+    gap: 12px;
+    margin-top: 26px;
 }
 
-@media (max-width: 700px) {
-    .Container {
-        top: 12px;
-        left: 8px;
-        width: calc(100% - 16px);
-        height: calc(100svh - 24px);
-        margin: 0;
-        padding: 48px 28px;
+.EndingButtons a {
+    padding: 17px 12px 12px;
+    border-radius: 12px;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 21px;
+    text-decoration: none;
+}
+
+.EndingButtons .Again {
+    background: var(--pink);
+    color: #fff;
+}
+
+.EndingButtons a:hover { background: #fff; }
+.EndingButtons .Again:hover { background: #c40f70; }
+.EndingButtons a:active { transform: translateY(2px); }
+
+.EndingButtons a:focus-visible {
+    outline: 4px solid var(--sky);
+    outline-offset: 3px;
+}
+
+/* smaller windows: a tighter panel, so it is no taller than the picture */
+
+@media (max-width: 1150px) {
+    .Ending { grid-template-columns: 1fr 270px; }
+    .EndingStory { padding: 14px 18px; }
+    .EndingStory h1 { font-size: 48px; }
+    .Reason { margin: 10px 0 16px; font-size: 20px; }
+    .Ending .destination { padding: 14px 14px 8px; }
+    .TripRoad { margin-top: 6px; }
+    .EndingButtons { gap: 10px; margin-top: 16px; }
+    .EndingButtons a { padding: 15px 8px 10px; font-size: 19px; }
+}
+
+/* phones on their side */
+
+@media (max-height: 520px) {
+    body { padding: 14px; }
+
+    .Ending {
+        grid-template-columns: 1fr 270px;
+        width: min(100%, (100vh - 36px) * 16 / 9 + 270px);
     }
 
-    .Container h1 { font-size: 36px; margin: 0; }
-    .Container hr { width: 90%; margin: 12px auto; }
-    .Container p {
-        position: static;
-        display: block;
-        margin: 12px auto;
-        font-size: 18px;
+    .EndingStory { padding: 12px 16px; }
+    .EndingStory h1 { font-size: 36px; }
+    .Reason { margin: 6px 0 12px; font-size: 18px; }
+    .Ending .destination { padding: 12px 14px 6px; font-size: 15px; }
+    .TripRoad { margin-top: 2px; }
+    .EndingButtons { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .EndingButtons a { padding: 14px 4px 10px; font-size: 16px; }
+}
+
+/* upright phones and tablets: picture on top */
+
+@media (max-aspect-ratio: 5 / 4) {
+    body { padding: 18px; }
+
+    .Ending {
+        grid-template-columns: 1fr;
+        width: min(100%, 720px);
     }
-    .Container .GameOverImage { width: 100%; left: 0; top: 0; }
-    .MainMenuButton { bottom: 6%; min-height: 52px; }
+
+    .EndingPicture { height: auto; }
+
+    .EndingStory {
+        padding: 24px 18px 18px;
+        border-top: 4px solid var(--cream);
+        border-left: 0;
+    }
+
+    .EndingStory h1 { font-size: clamp(44px, 14vw, 72px); }
+    .EndingStory h1 br { display: none; }
+    .EndingButtons { grid-template-columns: 1fr; }
 }

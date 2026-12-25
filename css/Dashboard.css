@@ -1,0 +1,210 @@
+/* Shared by Game.html and Event.html: colours, lettering and the stats dashboard. */
+
+@font-face {
+    font-family: "Overpass";
+    src: url(../fonts/Overpass-ExtraBold.woff2) format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+
+:root {
+    --ink: #1d1216;
+    --sky: #ffc933;
+    --pink: #ee1a8c;
+    --sign-green: #0b6b45;
+    --cream: #fff6d8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* phones: no double-tap zoom or grey flash on buttons */
+a, button, label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    color: var(--ink);
+    font: 800 18px/1 "Overpass", "Arial", sans-serif;
+}
+
+button { font: inherit; color: inherit; }
+
+.ink {
+    stroke: var(--ink);
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* dashboard */
+
+.GameUI {
+    position: absolute;
+    inset: 16px 16px auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.Panel {
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    background: var(--sign-green);
+    box-shadow: inset 0 0 0 3px var(--sign-green), inset 0 0 0 5px var(--cream);
+    color: var(--cream);
+}
+
+.StatPanel {
+    display: flex;
+    gap: 20px;
+    padding: 14px 22px 12px;
+}
+
+.Stats {
+    display: grid;
+    grid-template-columns: 38px 70px;
+    grid-template-rows: 16px 24px 10px;
+    column-gap: 8px;
+    align-items: center;
+}
+
+.Stats svg {
+    grid-row: 1 / 4;
+    width: 38px;
+}
+
+.StatName { font-size: 14px; }
+
+.StatValue {
+    padding-top: 4px;
+    font-size: 23px;
+}
+
+.Bar {
+    height: 10px;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    background: #06402a;
+}
+
+.Bar i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--sky);
+}
+
+.danger .Bar i { background: #ff5a36; }
+.danger .StatValue { color: #ffb199; }
+
+.destination {
+    flex: 1 1 260px;
+    max-width: 460px;
+    padding: 14px 20px 10px;
+}
+
+.TripLabel {
+    display: flex;
+    justify-content: space-between;
+}
+
+.TripRoad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.TripTrack {
+    position: relative;
+    flex: 1;
+    height: 8px;
+    margin-right: 30px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--sky) calc(var(--trip, 0) * 100%), #06402a 0);
+}
+
+.TripVan {
+    position: absolute;
+    left: calc(var(--trip, 0) * 100%);
+    bottom: 0;
+    width: 42px;
+    overflow: visible;
+}
+
+.TripVan .ink { stroke-width: 2.5; }
+.Palm { width: 34px; }
+
+.Day {
+    display: grid;
+    place-content: center;
+    grid-auto-flow: column;
+    gap: 0.3em;
+    margin-left: auto;
+    padding: 6px 22px 0;
+    font-size: 24px;
+}
+
+@media (max-width: 1240px) {
+    .destination { order: 1; }
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+    .GameUI {
+        inset: 8px 8px auto;
+        gap: 8px;
+    }
+
+    .StatPanel {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 12px 12px 10px;
+    }
+
+    .Stats {
+        flex: 1;
+        grid-template-columns: 22px 1fr;
+        grid-template-rows: 24px 9px 16px;
+        gap: 3px 4px;
+    }
+
+    .Stats svg {
+        grid-row: 1;
+        width: 22px;
+    }
+
+    .StatValue {
+        grid-area: 1 / 2;
+        font-size: 17px;
+    }
+
+    .Bar { grid-area: 2 / 1 / 3 / 3; }
+
+    .StatName {
+        grid-area: 3 / 1 / 4 / 3;
+        font-size: 13px;
+    }
+
+    .destination {
+        flex-basis: 200px;
+        order: 0;
+        padding: 12px 14px 6px;
+    }
+
+    .TripRoad { margin-top: 10px; }
+    .TripVan { width: 34px; }
+    .Palm { margin-top: -10px; }
+}

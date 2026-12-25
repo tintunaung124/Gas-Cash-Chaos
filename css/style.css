@@ -1,21 +1,81 @@
-body{
-    background-image: url(../images/indexBackground.png);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    margin: auto;
+@font-face {
+    font-family: "Overpass";
+    src: url(../fonts/Overpass-ExtraBold.woff2) format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+
+:root {
+    --ink: #1d1216;
+    --sky: #ffc933;
+    --pink: #ee1a8c;
+    --sign-green: #0b6b45;
+    --cream: #fff6d8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* phones: no double-tap zoom or grey flash on buttons */
+a, button, label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: var(--sky);
+    color: var(--ink);
     overflow: hidden;
+}
+
+/* scene */
+
+.scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.scene-sun { z-index: -2; }
+
+.ink {
+    stroke: var(--ink);
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.van {
+    animation: idle 0.5s steps(2, jump-none) infinite alternate;
+}
+
+@keyframes idle {
+    to { transform: translateY(-2px); }
 }
 
 /* sky */
 
-.sky{
-    position: relative;
-    width: 100%;
+.sky {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
     height: 55vh;
-    background: transparent;
     overflow: hidden;
+    pointer-events: none;
 }
 
 /* cloud */
@@ -81,16 +141,20 @@ body{
         opacity: 0;
     }
 
+    85%{
+        opacity: 0.8;
+    }
+
     to{
         transform: translate(500%, -130%) scale(0.5);
-        opacity: 0.8;
+        opacity: 0;
     }
 }
 
 /* birds */
 
 .bird{
-    background-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/174479/bird-cells-new.svg");
+    background-image: url(../images/birds.svg);
     background-size: auto 100%;
     width: 44px;
     height: 62px;
@@ -232,165 +296,183 @@ body{
     }
 }
 
-/* logo*/
+/* title and menu: --u scales the whole column with the window */
 
-.logo{
-    position: absolute;
-    top: 19%;
-    left: 5%;
-    width: 35vw;
-    max-width: 500px;
-    min-width: 300px;
-    height: auto;
-    z-index: 10;
-}
-/* car*/
-
-.car{
+.menu {
+    --u: min(1vh, 0.62vw);
     position: relative;
-    width: 55vw;
-    max-width: 650px;
-    height: auto;
-
-    left: 60%;
-    transform: translateX(-55%);
-    top: -12vh;
+    height: 100%;
+    width: max-content;
+    margin-left: 6vw;
+    padding-top: calc(var(--u) * 7);
 }
-/* buttons*/
 
-.play-btn{
-    width: 120px;
-    height: 60px;
+h1 {
+    margin: 0;
+    line-height: 0;
+}
+
+.logo {
+    height: calc(var(--u) * 30);
+    margin-left: calc(var(--u) * -1);
+    overflow: visible;
+}
+
+/* the words land one after another, then the wheel rolls to a stop */
+
+.word {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: land 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+.word-drop { animation-delay: 0.12s; }
+.word-cash { animation-delay: 0.2s; }
+.word-coin { animation-delay: 0.32s; }
+.word-chaos { animation-delay: 0.42s; }
+
+.hub { animation: roll 1.6s cubic-bezier(0.1, 0.6, 0.3, 1) 0.5s backwards; }
+
+@keyframes land {
+    from { transform: translateY(-40px) scale(1.25) rotate(-5deg); opacity: 0; }
+}
+
+@keyframes roll {
+    from { transform: rotate(-720deg); }
+}
+
+/* highway signs on two posts */
+
+.signs {
+    position: relative;
+    display: grid;
+    gap: calc(var(--u) * 0.9);
+    width: calc(var(--u) * 42);
+    margin-top: calc(var(--u) * 5);
+    padding-bottom: calc(var(--u) * 7);
+}
+
+.signs::before,
+.signs::after {
+    content: "";
     position: absolute;
-    left: 17.5%;
-    top: 54%;
-    background: #e8e2c8;
-    border: 4px solid #2b1d1d;
+    top: calc(var(--u) * 2);
+    bottom: 0;
+    width: calc(var(--u) * 1.8);
+    background: #b9b3ad;
+    border: 3px solid var(--ink);
+}
+
+.signs::before { left: 16%; }
+.signs::after { right: 16%; }
+
+.sign {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(var(--u) * 8);
+    min-height: 40px;
+    padding: 0.12em 0.7em 0;
+    border: 3px solid var(--ink);
     border-radius: 10px;
-    color: #111;
-    font-size: 28px;
-    font-weight: bold;
-    font-family: cursive, 'Arial', sans-serif;
+    background: var(--sign-green);
+    box-shadow: inset 0 0 0 3px var(--sign-green), inset 0 0 0 5px var(--cream);
+    color: var(--cream);
+    font: 800 max(20px, calc(var(--u) * 4.2)) / 1 "Overpass", "Arial", sans-serif;
+    text-decoration: none;
     cursor: pointer;
 }
 
-.play-btn:hover{
-    transform: scale(1.05);
+.sign:hover { background: #084f33; }
+
+.sign-play {
+    height: calc(var(--u) * 11);
+    min-height: 52px;
+    background: var(--cream);
+    box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 5px var(--ink);
+    color: var(--ink);
+    font-size: max(26px, calc(var(--u) * 6));
 }
 
-.gallery-btn{
-    width: 120px;
-    height: 60px;
-    position: absolute;
-    left: 17.5%;
-    top: 65%;
-    background: #ee6bb3;
-    border: 4px solid #2b1d1d;
-    border-radius: 10px;
-    color: #111;
-    font-size: 28px;
-    font-weight: bold;
-    font-family: cursive, 'Arial', sans-serif;
-    cursor: pointer;
+.sign-play:hover { background: #fff; }
+
+.sign-play svg {
+    height: 0.75em;
+    margin-top: -0.12em;
+    fill: currentColor;
+    transition: transform 0.15s;
 }
 
-.gallery-btn:hover{
-    transform: scale(1.05);
+.sign-play:hover svg { transform: translateX(6px); }
+
+.sign:active { transform: translateY(2px); }
+
+.sign:focus-visible {
+    outline: 4px solid var(--pink);
+    outline-offset: 3px;
 }
 
-.avatar-btn{
-    width: 120px;
-    height: 60px;
-    position: absolute;
-    left: 17.5%;
-    top: 76%;
-    background: #8f888c;
-    border: 4px solid #2b1d1d;
-    border-radius: 10px;
-    color: #111;
-    font-size: 28px;
-    font-weight: bold;
-    font-family: cursive, 'Arial', sans-serif;
-    cursor: pointer;
-}
+/* tall screens: title, signs, then the van underneath */
 
-.avatar-btn:hover{
-    transform: scale(1.05);
-}
-
-.info-btn{
-    width: 120px;
-    height: 60px;
-    position: absolute;
-    left: 17.5%;
-    top: 87%;
-    background: #f8c623;
-    border: 4px solid #2b1d1d;
-    border-radius: 10px;
-    color: #111;
-    font-size: 28px;
-    font-weight: bold;
-    font-family: cursive, 'Arial', sans-serif;
-    cursor: pointer;
-}
-
-.info-btn:hover{
-    transform: scale(1.05);
-}
-
-@media (max-width: 700px) {
-    body {
-        min-height: 100svh;
-        background-position: 58% center;
-    }
-
-    .sky {
-        height: 48svh;
+@media (max-aspect-ratio: 5/4) {
+    .menu {
+        --u: min(1vh, 1.75vw);
+        width: calc(var(--u) * 50);
+        margin: 0 auto;
+        padding-top: calc(var(--u) * 2);
     }
 
     .logo {
-        top: 8%;
-        left: 50%;
-        width: min(88vw, 420px);
-        min-width: 0;
-        transform: translateX(-50%);
+        height: calc(var(--u) * 22);
+        margin-left: 0;
     }
 
-    .cloud {
-        transform-origin: left center;
+    h1 { text-align: center; }
+
+    .signs {
+        width: 100%;
+        margin-top: calc(var(--u) * 1);
+        grid-template-columns: repeat(3, 1fr);
+        padding-bottom: calc(var(--u) * 5);
     }
 
-    .car {
-        position: absolute;
-        right: -10vw;
-        bottom: 5svh;
-        left: auto;
-        top: auto;
-        width: min(92vw, 520px);
-        transform: none;
+    /* posts run down behind the ground and the van */
+    .signs::before,
+    .signs::after {
+        z-index: -1;
+        bottom: -40vh;
     }
 
-    .play-btn,
-    .gallery-btn,
-    .avatar-btn,
-    .info-btn {
-        left: 20px;
-        width: min(42vw, 168px);
-        height: 52px;
-        border-width: 3px;
-        font-size: 21px;
+    .sign {
+        justify-content: center;
+        height: calc(var(--u) * 6.5);
+        min-height: 44px;
+        padding-inline: 0.3em;
+        font-size: clamp(16px, calc(var(--u) * 2.6), 30px);
     }
 
-    .play-btn { top: 46svh; }
-    .gallery-btn { top: calc(46svh + 60px); }
-    .avatar-btn { top: calc(46svh + 120px); }
-    .info-btn { top: calc(46svh + 180px); }
+    .sign-play {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        height: calc(var(--u) * 9);
+        padding-inline: 0.8em;
+        font-size: calc(var(--u) * 5);
+    }
 }
 
-@media (max-height: 620px) and (max-width: 700px) {
-    .sky { height: 42svh; }
-    .play-btn { top: 40svh; }
-    .gallery-btn { top: calc(40svh + 56px); }
-    .avatar-btn { top: calc(40svh + 112px); }
-    .info-btn { top: calc(40svh + 168px); }
+@media (prefers-reduced-motion: reduce) {
+    .van,
+    .cloud,
+    .bird,
+    .bird-container,
+    .word,
+    .hub { animation: none; }
+    .cloud { transform: translate(280%, 0) scale(0.4); opacity: 0.8; }
+    .bird-container--one { transform: translateX(65vw) scale(0.5); }
+    .bird-container--two { transform: translateX(72vw) scale(0.4); }
+    .bird-container--three { transform: translateX(90vw) scale(0.5); }
+    .bird-container--four { transform: translateX(98vw) scale(0.4); }
+    .sign-play svg { transition: none; }
 }

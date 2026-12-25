@@ -1,41 +1,18 @@
+// The chosen driver stands on both sides of the story. Milo steps in if nobody was picked.
+const driverPictures = {
+    "0": "images/point-compass.webp",
+    "1": "images/point-mustachio.webp",
+    "2": "images/point-milo.webp"
+};
+
 const characterID =
     localStorage.getItem("selectedCharacterID");
 
-const image1 =
-    document.getElementById("event-image-1");
+document.querySelectorAll(".Driver").forEach(function (picture) {
+    picture.src = driverPictures[characterID] || driverPictures["2"];
+});
 
-const image2 =
-    document.getElementById("event-image-2");
-
-switch (characterID) {
-
-    case "0":
-
-        image1.src =
-            "images/Captain Compass.png";
-
-        image2.src =
-            "images/CC2.png";
-
-        break;
-
-    case "1":
-
-        image1.src =
-            "images/PM1.png";
-
-        image2.src =
-            "images/PM2.png";
-
-        break;
-
-    case "2":
-
-        image1.src =
-            "images/BM1.png";
-
-        image2.src =
-            "images/BM2.png";
-
-        break;
-}
+// Click the story to finish the typing straight away.
+document.querySelector(".Story").addEventListener("click", function () {
+    skipTyping = true;
+});

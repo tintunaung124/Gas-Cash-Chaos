@@ -1,70 +1,48 @@
-const characters = [
-    {
-        id: 0,
-        name: "Captain Compass",
-        image: "images/Captain Compass.png"
-        
-    },
-    {
-        id: 1,
-        name: "Professor Mustachio",
-        image: "images/Professor Mustachio.png"
-    },
-    {
-        id: 2,
-        name: "Broccoli Milo",
-        image: "images/Broccoli Milo.png"
-    }
+// Names are indexed by character ID. event.js uses the same IDs.
+const characterNames = [
+    "Captain Compass",
+    "Professor Mustachio",
+    "Broccoli Milo"
 ];
 
-let currentCharacter = 0;
+const driverInputs = Array.from(
+    document.querySelectorAll('input[name="driver"]')
+);
 
-function updateCharacter() {
-    document.getElementById("character-image").src =
-        characters[currentCharacter];
-}
-
-function nextCharacter() {
-    currentCharacter++;
-
-    if (currentCharacter >= characters.length) {
-        currentCharacter = 0;
-    }
-
-    updateCharacter();
-}
-
-function previousCharacter() {
-    currentCharacter--;
-
-    if (currentCharacter < 0) {
-        currentCharacter = characters.length - 1;
-    }
-
-    updateCharacter();
-}
-
-
-function selectCharacter() {
-
-    document.getElementById("text-container").style.display = "flex";
-
-    document.getElementById("selected-character").textContent =
-        "You have selected character: " +
-        characters[currentCharacter].name;
-
-    localStorage.setItem(
-        "selectedCharacterID",
-        characters[currentCharacter].id
-    );
-
-    localStorage.setItem(
-        "selectedCharacterName",
-        characters[currentCharacter].name
+// Slide the sun behind the chosen driver: -1 left, 0 middle, 1 right.
+function moveSun(input) {
+    document.documentElement.style.setProperty(
+        "--pick",
+        driverInputs.indexOf(input) - 1
     );
 }
 
-function updateCharacter() {
-    document.getElementById("character-image").src =
-        characters[currentCharacter].image;
+function selectCharacter(input) {
+
+    const id = Number(input.value);
+
+    localStorage.setItem("selectedCharacterID", id);
+    localStorage.setItem("selectedCharacterName", characterNames[id]);
+
+    moveSun(input);
+
+    document.getElementById("status").textContent =
+        characterNames[id] + " is driving.";
+}
+
+driverInputs.forEach(function (input) {
+    input.addEventListener("change", function () {
+        selectCharacter(input);
+    });
+});
+
+// Show the driver chosen on an earlier visit.
+const savedID = localStorage.getItem("selectedCharacterID");
+const savedInput = driverInputs.find(function (input) {
+    return input.value === savedID;
+});
+
+if (savedInput) {
+    savedInput.checked = true;
+    moveSun(savedInput);
 }

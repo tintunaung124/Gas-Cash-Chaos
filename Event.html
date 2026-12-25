@@ -1,89 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-    content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event!</title>
-
-    <link rel="stylesheet" href="./css/Events.css">
-    <link rel="stylesheet" href="./css/GameStyleSheet.css">
-
+    <link rel="icon" href="images/icon.svg">
+    <link rel="stylesheet" href="css/Dashboard.css">
+    <link rel="stylesheet" href="css/Events.css">
 </head>
-
 <body>
 
-    <div class="GameUI">
-
-        <img src="images/UI_Box.png"
-        width="300%"
-        height="280%"
-        alt="UI Box"
-        class="UIBox">
-
-        <div id="FuelStats" class="Stats">
-
-            <img src="images/FuelIcon.png"
-            alt="Fuel Icon">
-
-            <span id="FuelValue"></span>
-
-        </div>
-
-        <div id="StaminaStats" class="Stats">
-
-            <img src="images/StaminaIcon.png"
-            alt="Stamina Icon">
-
-            <span id="StaminaValue"></span>
-
-        </div>
-
-        <div id="MoraleStats" class="Stats">
-
-            <img src="images/MoraleIcon.png"
-            alt="Morale Icon">
-
-            <span id="MoraleValue"></span>
-
-        </div>
-
-        <div id="MoneyStats" class="Stats">
-
-            <img src="images/MoneyIcon.png"
-            alt="Money Icon">
-
-            <span id="MoneyValue"></span>
-
-        </div>
-
-        <div id="TensionStats" class="Stats">
-
-            <img src="images/TensionIcon.png"
-            alt="Tension Icon">
-
-            <span id="TensionValue"></span>
-
-        </div>
-
+    <div class="Scene">
+        <img id="event-picture" alt="">
     </div>
 
-    <main id="game-container" class="TextBox">
+    <main id="game-container">
+        <div class="GameUI">
+            <div class="Panel StatPanel">
+            <div id="FuelStats" class="Stats">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#f04a23" d="M8 14 L16 6 H34 V42 H8 Z"/><path class="line" d="M14 22 L28 36 M28 22 L14 36 M19 11 H29"/></svg>
+                <span class="StatName">Fuel</span>
+                <span id="FuelValue" class="StatValue"></span>
+                <span class="Bar"><i id="FuelBar"></i></span>
+            </div>
+            <div id="StaminaStats" class="Stats">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ff7ab8" d="M24 42 C4 28 3 18 7 12 C12 5 21 7 24 14 C27 7 36 5 41 12 C45 18 44 28 24 42 Z"/></svg>
+                <span class="StatName">Stamina</span>
+                <span id="StaminaValue" class="StatValue"></span>
+                <span class="Bar"><i id="StaminaBar"></i></span>
+            </div>
+            <div id="MoraleStats" class="Stats">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ink" cx="24" cy="24" r="18" fill="#ffc933"/><path class="line" d="M17 18 V21 M31 18 V21 M14 28 C18 36 30 36 34 28"/></svg>
+                <span class="StatName">Morale</span>
+                <span id="MoraleValue" class="StatValue"></span>
+                <span class="Bar"><i id="MoraleBar"></i></span>
+            </div>
+            <div id="MoneyStats" class="Stats">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="ink" x="4" y="11" width="40" height="26" rx="4" fill="#6fce57"/><circle class="line" cx="24" cy="24" r="6"/></svg>
+                <span class="StatName">Money</span>
+                <span id="MoneyValue" class="StatValue"></span>
+            
+            </div>
+            <div id="TensionStats" class="Stats">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ffe24a" d="M28 4 L10 27 H22 L18 44 L38 19 H26 Z"/></svg>
+                <span class="StatName">Tension</span>
+                <span id="TensionValue" class="StatValue"></span>
+                <span class="Bar"><i id="TensionBar"></i></span>
+            </div>
+            </div>
 
-    <header id="event-title" class="Speaker"></header>
+            <div class="Panel destination">
+                <div class="TripLabel">Beach <span id="DestinationValue">0%</span></div>
+                <div class="TripRoad">
+                    <div class="TripTrack"><svg class="TripVan" viewBox="0 0 48 30" aria-hidden="true"><path class="ink" fill="#ee1a8c" d="M4 6 C4 3 6 3 8 3 H34 C38 3 39 6 40 9 L45 18 V24 H4 Z"/><path fill="#ffe9b0" d="M28 7 H35 L38 14 H28 Z"/><circle class="ink" cx="13" cy="24" r="4.5" fill="#8f8a8d"/><circle class="ink" cx="36" cy="24" r="4.5" fill="#8f8a8d"/></svg></div>
+                    <svg class="Palm" viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#a8622c" d="M21 44 C24 34 24 26 22 17 L27 16 C30 26 30 36 28 44 Z"/><path class="ink" fill="#3fae49" d="M24 17 C16 8 8 10 4 18 C10 15 14 16 17 19 C12 20 10 25 11 30 C15 23 19 21 24 19 C30 20 35 23 38 30 C40 24 37 20 33 18 C37 15 41 15 45 18 C42 8 32 7 24 17 Z"/></svg>
+                </div>
+            </div>
 
-    <article id="event-description" class="Text"></article>
+            <div class="Panel Day">Day <span id="DayValue">1</span></div>
+        </div>
 
-    <nav id="choices"></nav>
+        <img class="Driver" src="images/point-milo.webp" alt="">
+        <img class="Driver DriverRight" src="images/point-milo.webp" alt="">
 
-    <img id="event-image-1" src="" alt="">
-    <img id="event-image-2" src="" alt="">
+        <article class="Story">
+            <h1 id="event-title"></h1>
+            <p id="event-description"></p>
+        </article>
 
-</main>
+        <nav id="choices" aria-label="Your choices"></nav>
+    </main>
 
     <script src="./js/player.js"></script>
     <script src="./js/car.js"></script>
@@ -94,5 +80,4 @@
     <script src="./js/event.js"></script>
 
 </body>
-
 </html>

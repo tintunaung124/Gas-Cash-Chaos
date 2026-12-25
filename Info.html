@@ -4,49 +4,139 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Info</title>
-    <link rel="stylesheet" href="./css/Info.css">
-    <script src="./js/InfoScript.js" defer></script>
+    <link rel="icon" href="images/icon.svg">
+    <link rel="stylesheet" href="css/Dashboard.css">
+    <link rel="stylesheet" href="css/Info.css">
+    <script src="js/InfoScript.js" defer></script>
 </head>
-
 <body>
-    <a href="index.html">
-        <button id="backButton">Back to Menu</button>
+
+    <a id="backButton" href="index.html">
+        <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M38 11H20V1L2 16l18 15V21h18z"/></svg>
+        Menu
     </a>
 
     <main class="InfoPage">
         <h1>How to Play</h1>
-
-        <hr> 
+        <hr>
 
         <div class="InfoLayout">
 
-            <aside class="SideButtons">
-                <button class="info-btn active" data-info="controls">Controls</button>
-                <button class="info-btn" data-info="events">Events</button>
-                <button class="info-btn" data-info="stats">Stats</button>
-                <button class="info-btn" data-info="conditions">Win / Lose</button>
-            </aside>
+            <nav class="SideButtons" aria-label="Topics">
+                <button class="info-btn active" type="button" aria-pressed="true" data-info="controls">Controls</button>
+                <button class="info-btn" type="button" aria-pressed="false" data-info="events">Events</button>
+                <button class="info-btn" type="button" aria-pressed="false" data-info="stats">Stats</button>
+                <button class="info-btn" type="button" aria-pressed="false" data-info="conditions">Win / Lose</button>
+            </nav>
 
-            <section class="InfoCard">
-                <h2 id="InfoTitle">Controls</h2>
-                <div id="InfoContent">
-                    <p>
-                        Hold <b>D</b> or the <b>Right Arrow</b> key to drive forward.
-                        Release the key to stop driving.
-                    </p>
-                    <p>
-                        <b>Click</b> the event icon when it appears to open a random event.
-                    </p>
-                    <p>
-                       Use your mouse to choose options during events.
-                    </p>
-                    <p>
-                       Press <b>ESC</b> key to pause the game.
-                    </p>
+            <section class="InfoCard" aria-live="polite">
+                <div class="Info active" id="controls">
+                    <h2>Controls</h2>
+                    <ul class="Rows">
+                        <li>
+                            <span class="Icon"><kbd class="ForKeys">D</kbd> <kbd class="ForKeys">&rarr;</kbd><span class="ForTouch Key Drive">Drive</span></span>
+                            <span><span class="ForKeys">Hold <b>D</b> or the <b>Right Arrow</b> key to drive forward. Release the key to stop driving.</span><span class="ForTouch">Press and hold the <b>Drive</b> button to drive forward. Let go to stop driving.</span></span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 200 196" aria-hidden="true"> <path class="ink" style="stroke-width:6" fill="#ffc933" d="M90 10 Q100 0 110 10 L188 88 Q198 98 188 108 L110 186 Q100 196 90 186 L12 108 Q2 98 12 88 Z"/> <path fill="none" stroke="#1d1216" stroke-width="5" stroke-linejoin="round" d="M100 20 L178 98 L100 176 L22 98 Z"/> <path fill="#1d1216" d="M86 48 H114 L109 112 H91 Z"/><circle cx="100" cy="133" r="13" fill="#1d1216"/> </svg></span>
+                            <span><span class="ForKeys"><b>Click</b></span><span class="ForTouch"><b>Tap</b></span> the road sign when it appears to open a random event.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="ink" x="3" y="6" width="42" height="15" rx="5" fill="#ee1a8c"/><rect class="ink" x="3" y="27" width="42" height="15" rx="5" fill="#ee1a8c"/></svg></span>
+                            <span><span class="ForKeys">Use your mouse to choose</span><span class="ForTouch">Tap to choose</span> options during events.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><kbd class="ForKeys">Esc</kbd><span class="ForTouch Key">Pause</span></span>
+                            <span><span class="ForKeys">Press the <b>Esc</b> key</span><span class="ForTouch">Tap <b>Pause</b></span> to pause the game.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="Info" id="events">
+                    <h2>Events</h2>
+                    <ul class="Rows">
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 200 196" aria-hidden="true"> <path class="ink" style="stroke-width:6" fill="#ffc933" d="M90 10 Q100 0 110 10 L188 88 Q198 98 188 108 L110 186 Q100 196 90 186 L12 108 Q2 98 12 88 Z"/> <path fill="none" stroke="#1d1216" stroke-width="5" stroke-linejoin="round" d="M100 20 L178 98 L100 176 L22 98 Z"/> <path fill="#1d1216" d="M86 48 H114 L109 112 H91 Z"/><circle cx="100" cy="133" r="13" fill="#1d1216"/> </svg></span>
+                            <span>While driving, random events will appear. When an event is ready, a road sign will pop up beside the road.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#fff" d="M24 12 C17 6 9 6 4 8 V39 C9 37 17 37 24 42 C31 37 39 37 44 39 V8 C39 6 31 6 24 12 Z"/><path class="line" d="M24 12 V42 M10 17 L18 19 M10 25 L18 27 M38 17 L30 19 M38 25 L30 27"/></svg></span>
+                            <span>Open the sign to see the event page. Each event gives you a short story and two choices.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="ink" x="3" y="6" width="42" height="15" rx="5" fill="#ee1a8c"/><rect class="ink" x="3" y="27" width="42" height="15" rx="5" fill="#ee1a8c"/></svg></span>
+                            <span>Your choices affect your stats and can help or hurt your road trip.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="Info" id="stats">
+                    <h2>Stats</h2>
+                    <p>At the end of each travel day, fuel, stamina, morale and money <b>decrease</b> by <b>10</b>, while tension <b>increases</b> by <b>10</b>.</p>
+                    <ul class="Rows Pairs">
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#f04a23" d="M8 14 L16 6 H34 V42 H8 Z"/><path class="line" d="M14 22 L28 36 M28 22 L14 36 M19 11 H29"/></svg></span>
+                            <span><b>Fuel</b> The car's fuel. If it reaches 0, the trip ends.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ff7ab8" d="M24 42 C4 28 3 18 7 12 C12 5 21 7 24 14 C27 7 36 5 41 12 C45 18 44 28 24 42 Z"/></svg></span>
+                            <span><b>Stamina</b> The driver's energy. If it reaches 0, you lose.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="ink" x="4" y="11" width="40" height="26" rx="4" fill="#6fce57"/><circle class="line" cx="24" cy="24" r="6"/></svg></span>
+                            <span><b>Money</b> Used for supplies, repairs and costs. If it reaches 0, you lose.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ink" cx="24" cy="24" r="18" fill="#ffc933"/><path class="line" d="M17 18 V21 M31 18 V21 M14 28 C18 36 30 36 34 28"/></svg></span>
+                            <span><b>Morale</b> The group's mood. If it reaches 0, the group gives up.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ffe24a" d="M28 4 L10 27 H22 L18 44 L38 19 H26 Z"/></svg></span>
+                            <span><b>Tension</b> Conflict inside the car. If it reaches 100, you lose.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#a8622c" d="M21 44 C24 34 24 26 22 17 L27 16 C30 26 30 36 28 44 Z"/><path class="ink" fill="#3fae49" d="M24 17 C16 8 8 10 4 18 C10 15 14 16 17 19 C12 20 10 25 11 30 C15 23 19 21 24 19 C30 20 35 23 38 30 C40 24 37 20 33 18 C37 15 41 15 45 18 C42 8 32 7 24 17 Z"/></svg></span>
+                            <span><b>Destination</b> Shows your progress toward the beach.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="Info" id="conditions">
+                    <h2>Win / Lose Conditions</h2>
+                    <ul class="Rows">
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#a8622c" d="M21 44 C24 34 24 26 22 17 L27 16 C30 26 30 36 28 44 Z"/><path class="ink" fill="#3fae49" d="M24 17 C16 8 8 10 4 18 C10 15 14 16 17 19 C12 20 10 25 11 30 C15 23 19 21 24 19 C30 20 35 23 38 30 C40 24 37 20 33 18 C37 15 41 15 45 18 C42 8 32 7 24 17 Z"/></svg></span>
+                            <span>To win, reach <b>100% destination progress</b> and arrive at the beach.</span>
+                        </li>
+                    </ul>
+                    <p class="LoseIntro">You lose if any of these happens:</p>
+                    <ul class="Rows Pairs Lose">
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#f04a23" d="M8 14 L16 6 H34 V42 H8 Z"/><path class="line" d="M14 22 L28 36 M28 22 L14 36 M19 11 H29"/></svg></span>
+                            <span>Fuel reaches 0.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ff7ab8" d="M24 42 C4 28 3 18 7 12 C12 5 21 7 24 14 C27 7 36 5 41 12 C45 18 44 28 24 42 Z"/></svg></span>
+                            <span>Stamina reaches 0.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="ink" x="4" y="11" width="40" height="26" rx="4" fill="#6fce57"/><circle class="line" cx="24" cy="24" r="6"/></svg></span>
+                            <span>Money reaches 0.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ink" cx="24" cy="24" r="18" fill="#ffc933"/><path class="line" d="M17 18 V21 M31 18 V21 M14 28 C18 36 30 36 34 28"/></svg></span>
+                            <span>Morale reaches 0.</span>
+                        </li>
+                        <li>
+                            <span class="Icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ffe24a" d="M28 4 L10 27 H22 L18 44 L38 19 H26 Z"/></svg></span>
+                            <span>Tension reaches 100.</span>
+                        </li>
+                    </ul>
                 </div>
             </section>
 
         </div>
     </main>
+
 </body>
 </html>

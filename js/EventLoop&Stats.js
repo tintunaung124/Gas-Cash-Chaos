@@ -2,8 +2,6 @@ const min_Stat = 0;
 
 const max_Stat = 100;
 
-let previousEvent = null;
-
 function fixStats() {
 
     player.stamina =
@@ -41,15 +39,21 @@ function applyBaseDrain() {
 
 }
 
+// Endings replace the page, so the Back button can't return to a finished event.
+// "tripOver" is cleared when a new trip starts.
+function endTrip(page) {
+
+    localStorage.setItem("tripOver", page);
+
+    window.location.replace(page);
+
+}
+
 function checkGameOver() {
-
-    console.log("checkGameOver running");
-
 
     if (car.fuel <= 0) {
 
-        window.location.href =
-        "./GameOverPages/GameOverFuel.html";
+        endTrip("GameOverPages/GameOverFuel.html");
 
         return true;
 
@@ -57,8 +61,7 @@ function checkGameOver() {
 
     if (player.money <= 0) {
 
-        window.location.href =
-        "./GameOverPages/GameOverMoney.html";
+        endTrip("GameOverPages/GameOverMoney.html");
 
         return true;
 
@@ -66,8 +69,7 @@ function checkGameOver() {
 
     if (player.stamina <= 0) {
 
-        window.location.href =
-        "./GameOverPages/GameOverStamina.html";
+        endTrip("GameOverPages/GameOverStamina.html");
 
         return true;
 
@@ -75,8 +77,7 @@ function checkGameOver() {
 
     if (player.morale <= 0) {
 
-        window.location.href =
-        "./GameOverPages/GameOverMorale.html";
+        endTrip("GameOverPages/GameOverMorale.html");
 
         return true;
 
@@ -84,8 +85,7 @@ function checkGameOver() {
 
     if (player.tension >= 100) {
 
-        window.location.href =
-        "./GameOverPages/GameOverTension.html";
+        endTrip("GameOverPages/GameOverTension.html");
 
         return true;
 
@@ -102,7 +102,7 @@ function checkWin() {
 
         savePlayerData();
 
-        window.location.href = "Win.html";
+        endTrip("Win.html");
 
         return true;
 
@@ -153,9 +153,16 @@ async function nextEvent() {
 
     );
 
-    let randomEvent;
+    // Refreshing the page brings back the same event, so a bad one can't be dodged.
+    const waitingEvent = gameEvents.find(event =>
+        event.title === localStorage.getItem("eventInProgress")
+    );
 
-    do {
+    const lastTitle = localStorage.getItem("lastEvent");
+
+    let randomEvent = waitingEvent;
+
+    while (!randomEvent || (!waitingEvent && randomEvent.title === lastTitle)) {
 
         const randomIndex =
 
@@ -168,12 +175,7 @@ async function nextEvent() {
 
     }
 
-    while (
-        randomEvent === previousEvent
-    );
-
-    previousEvent =
-    randomEvent;
+    localStorage.setItem("eventInProgress", randomEvent.title);
 
     await showEvent(randomEvent);
 

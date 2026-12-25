@@ -1,66 +1,36 @@
-const lightbox = document.createElement('div');
-lightbox.id = 'lightbox';
-document.body.appendChild(lightbox);
-
-const images = document.querySelectorAll('.container img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+const lightboxCaption = lightbox.querySelector('figcaption');
+const endings = document.querySelectorAll('.EndingsContainer button');
 
 let currentIndex = 0;
 
-const lightboxImg = document.createElement('img');
+function showEnding(index) {
+    // going past either end wraps around
+    currentIndex = (index + endings.length) % endings.length;
 
-const prevButton = document.createElement('button');
-prevButton.innerHTML = '&#10094;';
-prevButton.id = 'prev';
-
-const nextButton = document.createElement('button');
-nextButton.innerHTML = '&#10095;';
-nextButton.id = 'next';
-
-const closeButton = document.createElement('button');
-closeButton.innerHTML = '&times;';
-closeButton.id = 'close';
-
-lightbox.appendChild(lightboxImg);
-lightbox.appendChild(prevButton);
-lightbox.appendChild(nextButton);
-lightbox.appendChild(closeButton);
-
-function showLightbox() {
-    lightboxImg.src = images[currentIndex].src;
+    const ending = endings[currentIndex];
+    lightboxImg.src = ending.querySelector('img').src;
+    lightboxCaption.textContent = ending.textContent.trim();
 }
 
-images.forEach((img, index) => {
-    img.addEventListener('click', () => {
-        currentIndex = index;
-        showLightbox();
-        lightbox.classList.add('active');
+endings.forEach((ending, index) => {
+    ending.addEventListener('click', () => {
+        showEnding(index);
+        lightbox.showModal();
     });
-})
-
-prevButton.addEventListener('click', (e) => {
-    e.stopPropagation();
-    currentIndex--;
-
-    if (currentIndex < 0) {
-        currentIndex = images.length - 1;
-    }
-
-    showLightbox();
 });
 
-nextButton.addEventListener('click', (e) => {
-    e.stopPropagation();
-    currentIndex++;
+document.getElementById('prev').addEventListener('click', () => showEnding(currentIndex - 1));
+document.getElementById('next').addEventListener('click', () => showEnding(currentIndex + 1));
+document.getElementById('close').addEventListener('click', () => lightbox.close());
 
-    if (currentIndex >= images.length) {
-        currentIndex = 0;
-    }
-
-    showLightbox();
+// a click on the dark area closes it too (Esc is built in)
+lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.close();
 });
 
-closeButton.addEventListener('click', (e) => {
-    e.stopPropagation();
-    lightbox.classList.remove('active');
+lightbox.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') showEnding(currentIndex - 1);
+    if (e.key === 'ArrowRight') showEnding(currentIndex + 1);
 });
-     

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 210" width="1620" height="210"><style>.ink{stroke:#1d1216;stroke-width:4;stroke-linejoin:round}.line{fill:none;stroke:#1d1216;stroke-width:3;stroke-linecap:round}</style>
+<defs>        <g id="saguaro">
+            <path class="ink" fill="#2f8a4c" d="M-17 4 C-20 -60 -19 -120 -17 -188 C-15 -216 16 -217 18 -188 L19 -112 C34 -110 38 -118 37 -134 L36 -158 C37 -177 61 -177 62 -157 L62 -122 C61 -88 46 -77 19 -76 L20 4 Z"/>
+            <path class="ink" fill="#2f8a4c" d="M-18 -46 C-50 -46 -62 -58 -62 -88 L-61 -118 C-60 -136 -37 -136 -36 -117 L-37 -92 C-37 -82 -32 -79 -18 -80"/>
+            <path fill="#1d6640" d="M7 2 L6 -190 C12 -200 15 -194 15 -186 L17 2 Z M50 -160 C57 -168 59 -160 59 -152 L59 -122 C58 -98 46 -84 24 -80 C46 -92 51 -106 50 -126 Z"/>
+            <path class="line" d="M-8 -176 L-9 -128 M-9 -108 L-9 -60 M-9 -42 L-8 -14 M-50 -112 L-50 -88"/>
+        </g>
+        <g id="scrub">
+            <path class="ink" fill="#7d8f34" d="M-40 4 L-46 -16 L-28 -8 L-30 -34 L-12 -14 L-2 -44 L8 -14 L28 -34 L24 -8 L46 -18 L38 4 Z"/>
+        </g>
+        <g id="rock">
+            <path class="ink" fill="#d9603a" d="M-44 4 C-42 -18 -28 -34 -6 -36 C20 -38 40 -22 46 4 Z"/>
+            <path fill="#a83c2b" d="M8 2 C16 -10 14 -22 4 -33 C24 -32 38 -18 43 2 Z"/>
+        </g>
+</defs><use href="#saguaro" transform="translate(150 190) scale(.82)"/><use href="#scrub" transform="translate(250 196) scale(.8)"/><use href="#rock" x="560" y="170"/><use href="#scrub" transform="translate(630 178) scale(.6)"/><use href="#saguaro" transform="translate(890 160) scale(-.6 .6)"/><use href="#scrub" x="1090" y="196"/><use href="#rock" transform="translate(1330 194) scale(1.2)"/><use href="#scrub" transform="translate(1480 160) scale(.6)"/>
+</svg>

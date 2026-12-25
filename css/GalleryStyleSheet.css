@@ -1,206 +1,212 @@
-body{
-  background-image: url(../images/indexBackground.png);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  margin: 0;
-  overflow: hidden;
-  min-height: 100vh;
+/* Whiteboard in the desert with the six endings pinned on it.
+   Colours and lettering come from Dashboard.css. */
+
+body {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 20px;
+    overflow: auto;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url(../images/desert-sunset.svg) center / cover;
 }
 
 #backButton {
-    background-color: rgb(255, 224, 159);
-    font-family: cursive, Arial, sans-serif;
-    font-size: 18px;
-    margin: 10px;
-    padding: 8px 15px;
-    cursor: pointer;
     position: absolute;
-    left: 0.5%;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 4px 20px 0;
+    border: 3px solid var(--ink);
+    border-radius: 10px;
+    background: var(--sign-green);
+    box-shadow: inset 0 0 0 3px var(--sign-green), inset 0 0 0 5px var(--cream);
+    color: var(--cream);
+    font-size: 21px;
+    text-decoration: none;
 }
 
+#backButton svg {
+    height: 16px;
+    margin-top: -4px;
+    fill: currentColor;
+}
+
+#backButton:hover { background: #084f33; }
+#backButton:active { transform: translateY(2px); }
+
+/* the board: as wide as fits without scrolling */
+
 .container {
-    margin: 10px auto;
-    width: 80%;
-    height: 95vh;
-    background-image: url(../images/GalleryContainer.png);
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    justify-content: center;
-    align-content: center;
-    padding: 30px 100px;
-    box-sizing: border-box;
+    width: min(74vw, (100vh - 250px) * 2.67 + 120px);
+    margin: auto;
+    padding: 24px 32px 20px;
+    border: 14px solid var(--sky);
+    border-radius: 14px;
+    outline: 4px solid var(--ink);
+    background: #fbfaf5;
+    box-shadow: inset 0 0 0 4px var(--ink);
 }
 
 .container h1 {
+    margin: 0;
+    font-size: 40px;
     text-align: center;
-    font-size: 36px;
-    font-family: cursive, Arial, Helvetica, sans-serif, serif;
-    margin: -25px 0 -15px 0px;
 }
 
 .container hr {
-    margin: 10px auto;
     width: 45%;
-    border: 2px solid black;
+    margin: 4px auto 18px;
+    border: 2px solid var(--ink);
     border-radius: 10px;
 }
 
 .EndingsContainer {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: -30px 20px;
+    gap: 16px 24px;
+}
+
+.EndingsContainer button {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    font-size: clamp(16px, 1.4vw, 21px);
+    line-height: 1.15;
+    cursor: pointer;
 }
 
 .EndingsContainer img {
-    width: 87%;
-    height: 105px;
-
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
-
-    border: 3px solid black;
+    border: 3px solid var(--ink);
     border-radius: 10px;
-
-    position: relative;
-    left: 6%;
-    top: 10%;
-    cursor: pointer;
+    transition: transform 0.15s;
 }
 
-.EndingsContainer p {
-    margin-top: 25px;
-    font-size: 18px;
-    font-family: cursive, Arial, Helvetica, sans-serif, serif;
+.EndingsContainer span {
+    width: 100%;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.EndingsContainer button:hover img { transform: scale(1.03); }
+
+a:focus-visible,
+button:focus-visible {
+    outline: 4px solid var(--pink);
+    outline-offset: 3px;
+}
+
+/* one ending, large */
+
+#lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: rgb(29 18 22 / 0.95);
+}
+
+#lightbox::backdrop { background: none; }
+
+#lightbox[open] {
+    display: grid;
+    place-content: center;
+}
+
+#lightbox figure { margin: 0; }
+
+#lightbox img {
+    display: block;
+    width: min(100vw - 200px, (100vh - 130px) * 16 / 9);
+    aspect-ratio: 16 / 9;
+    border: 6px solid var(--sky);
+    border-radius: 12px;
+    outline: 4px solid var(--ink);
+}
+
+#lightbox figcaption {
+    margin-top: 20px;
+    color: var(--cream);
+    font-size: 24px;
     text-align: center;
 }
 
-#lightbox {
+#lightbox button {
     position: fixed;
-    z-index: 1000;
-    top: 0;
-    width: 100%;
-    height:100%;
-    background-color: rgb(0, 0, 0, 0.8);
-    display: none;
-}
-
-#lightbox.active {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#lightbox img {
-    width: 70%;
-    height: 80%;
-    max-width: 90%;
-    max-height: 80%;
-    padding: 4px;
-    background-color: black;
-    border: 4px solid goldenrod;
-}
-
-#prev, #next {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 2rem;
-    color: rgb(184, 111, 51);
-    background-color: rgba(0, 0, 0, 0.5);
-    padding: 10px;
+    display: grid;
+    place-content: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    background: var(--pink);
     cursor: pointer;
 }
 
-#prev {
-    left: 20px;
+#lightbox button:hover { background: #c40f70; }
+#lightbox button:focus-visible { outline-color: var(--sky); }
+
+#lightbox svg {
+    width: 28px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-#next {
-    right: 20px;
+#prev { top: calc(50% - 30px); left: 20px; }
+#next { top: calc(50% - 30px); right: 20px; }
+#close { top: 20px; right: 20px; }
+
+/* smaller windows: the menu sign sits above the board */
+
+@media (max-width: 1000px) {
+    body {
+        grid-template-rows: auto 1fr;
+        gap: 16px;
+        padding: 14px;
+    }
+
+    #backButton { position: static; justify-self: start; }
+    .container { width: min(100%, 860px); padding: 20px 20px 18px; }
+    .EndingsContainer { gap: 16px; }
 }
 
-#prev:hover, #next:hover {
-    color: #d4a36b
+@media (max-width: 600px) {
+    .container { padding: 18px 14px; border-width: 10px; }
+    .container hr { width: 72%; }
+    .EndingsContainer { grid-template-columns: 1fr; gap: 20px; }
+    .EndingsContainer button { font-size: 17px; }
+
+    /* arrows go under the picture */
+    #lightbox img { width: calc(100vw - 32px); }
+    #lightbox figcaption { font-size: 20px; }
+    #prev, #next { top: auto; bottom: 28px; }
+    #prev { left: calc(50% - 70px); }
+    #next { right: calc(50% - 70px); }
 }
 
-#prev:active, #next:active {
-    color: #e7e966;
-}
-
-#close {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    font-size: 2rem;
-    color: red;
-    background-color: rgba(0, 0, 0, 0.5);
-    padding: 10px;
-    cursor: pointer;
-}
-
-#close:hover {
-    color: #b00f0f;
-}
-
-#close:active {
-    color: #ff0000;
-}
-
-@media (max-width: 700px) {
-  body {
-    overflow-y: auto;
-  }
-
-  #backButton {
-    position: relative;
-    left: auto;
-    min-height: 44px;
-  }
-
-  .container {
-    width: calc(100% - 16px);
-    height: auto;
-    min-height: calc(100svh - 72px);
-    margin: 4px auto 16px;
-    padding: 36px 28px 48px;
-  }
-
-  .container h1 {
-    margin: 0;
-    font-size: 30px;
-  }
-
-  .container hr {
-    width: 72%;
-  }
-
-  .EndingsContainer {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .EndingsContainer img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    left: 0;
-    top: 0;
-  }
-
-  .EndingsContainer p {
-    margin: 8px 0 12px;
-    font-size: 16px;
-  }
-
-  #lightbox img {
-    width: calc(100% - 72px);
-    height: auto;
-    max-height: 72svh;
-    object-fit: contain;
-  }
-
-  #prev { left: 4px; }
-  #next { right: 4px; }
+@media (prefers-reduced-motion: reduce) {
+    .EndingsContainer img { transition: none; }
 }

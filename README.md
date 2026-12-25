@@ -11,7 +11,7 @@ The game stores your selected character and current progress in the browser with
 - Three selectable characters
 - Random events with choices that change your stats
 - Six possible endings, including one successful ending
-- A gallery that records unlocked endings
+- A gallery that shows all six endings
 - A pause menu and an in-game progress display
 
 ## How to run the game locally
@@ -33,7 +33,7 @@ You can also serve the project with a local web server. For example, if you have
 1. Select **Avatar** from the main menu to choose a character.
 2. Select **Play** to start a new trip.
 3. Hold `D` or the right arrow key to drive.
-4. Select the event icon when it appears.
+4. Select the road sign when it appears.
 5. Choose an action during each event and watch how it changes your stats.
 6. Press `Esc` to pause or resume the game.
 
@@ -51,11 +51,12 @@ Gas-Cash-Chaos/
 |-- Prologue.html       # Story introduction
 |-- Game.html           # Driving screen
 |-- Event.html          # Random event screen
-|-- Gallery.html        # Unlocked endings
+|-- Gallery.html        # All endings
 |-- Info.html           # In-game instructions
 |-- Win.html            # Successful ending
 |-- GameOverPages/      # Loss endings
 |-- css/                # Page styles
+|-- fonts/              # Lettering
 |-- images/             # Game art and interface assets
 `-- js/                 # Game logic and browser storage
 ```
