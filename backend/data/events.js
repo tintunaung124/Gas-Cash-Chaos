@@ -5,7 +5,7 @@ const gameEvents = [
 
     description:"You stop at a roadside gas station and discover a town hosting a 'Highway Talent Show' with free fuel and snacks as prizes. An organizer invites your group to participate while friends scramble to create a performance. Joining could earn rewards but cost valuable time.",
 
-    background: "images/TalentShow.webp",
+    background: "../images/TalentShow.webp",
 
     choices: [
 
@@ -60,7 +60,7 @@ const gameEvents = [
     title: "It's Raining Money....!",
     
     description:"While driving along a highway, you realize dollar bills are drifting through the air after an armored truck lost cash on the road. Drivers abandon their cars to grab the money, throwing traffic into chaos as your friends stare in disbelief.",
-    background: "images/RainMoney.webp",
+    background: "../images/RainMoney.webp",
 
     choices: [
 
@@ -111,7 +111,7 @@ const gameEvents = [
 
     description:"At a dusty roadside market, a cheerful vendor offers the last 'Ultra Fortune Road Trip Tickets,' claiming one holds an unbelievable prize. The situation seems suspicious, yet the vendor’s confidence and sparkling tickets quickly capture everyone’s attention and curiosity.",
 
-    background: "images/Vendor.webp",
+    background: "../images/Vendor.webp",
 
     choices: [
 
@@ -161,7 +161,7 @@ const gameEvents = [
 
     description:"While traveling through a foggy forest, your group discovers a hidden night market selling glowing herbs, bottled lightning, and other strange goods. The bizarre atmosphere leaves everyone wondering whether the vendors are harmless eccentrics or something much more supernatural.",
 
-    background: "images/The Witch Market.webp",
+    background: "../images/The Witch Market.webp",
 
     choices: [
 
@@ -216,7 +216,7 @@ const gameEvents = [
     title: "The Suspicious Free Buffet",
 
     description:"At a roadside rest stop, your group discovers a huge buffet loaded with food beneath a sign reading 'FREE FOR TRAVELERS.' There are no cooks, staff, or explanations. The food smells incredible, but everyone questions whether accepting it is wise.",
-    background: "images/Buffet.webp",
+    background: "../images/Buffet.webp",
 
     choices: [
 
@@ -272,7 +272,7 @@ const gameEvents = [
 
     description:"While stopping for supplies, nearby car alarms suddenly begin sounding one after another. Within moments the parking lot becomes a chaotic orchestra of horns and flashing lights. Drivers stare suspiciously at your group as everyone debates whether to investigate or leave.",
 
-    background: "images/CarAlarm.webp",
+    background: "../images/CarAlarm.webp",
 
     choices: [
 
@@ -322,7 +322,7 @@ const gameEvents = [
 
     description:"While driving down the highway, the car begins making strange clunking noises from beneath the hood. The vehicle still works normally, but concern spreads through the group. Everyone debates stopping to inspect the problem or continuing toward the next town.",
 
-    background: "images/EngineNoise.webp",
+    background: "../images/EngineNoise.webp",
 
     choices: [
 
@@ -378,7 +378,7 @@ const gameEvents = [
 
     description:"Passing endless farmland, your group discovers a glowing portal hidden within a cornfield. Strange energy pulses from the floating circle as distant echoes drift through it. Curiosity grows while everyone argues whether entering could be incredible or extremely dangerous.",
 
-    background: "images/Portal.webp",
+    background: "../images/Portal.webp",
     
     choices: [
 
@@ -428,7 +428,7 @@ const gameEvents = [
 
     description:"Your group reaches an empty intersection where a traffic light remains red for an unusually long time. No other cars appear nearby. As patience wears thin, the pedestrian button suddenly presses itself, making the already strange situation feel even stranger.",
 
-    background: "images/TrafficLights.webp",
+    background: "../images/TrafficLights.webp",
 
     choices: [
 
@@ -473,111 +473,3 @@ const gameEvents = [
 }
 
 ];
-
-function savePlayerData() {
-
-    localStorage.setItem(
-        "playerStamina",
-        player.stamina
-    );
-
-    localStorage.setItem(
-        "playerMoney",
-        player.money
-    );
-
-    localStorage.setItem(
-        "playerMorale",
-        player.morale
-    );
-
-    localStorage.setItem(
-        "playerTension",
-        player.tension
-    );
-
-    localStorage.setItem(
-        "carFuel",
-        car.fuel
-    );
-
-    localStorage.setItem(
-        "carDistanceRemaining",
-        car.distanceRemaining
-    );
-
-    localStorage.setItem(
-        "playerDay",
-        player.day
-    );
-
-}
-
-function loadPlayerData() {
-
-    // A finished trip can't be continued with the Back button.
-    const tripOver = localStorage.getItem("tripOver");
-
-    if (tripOver) {
-        window.location.replace(tripOver);
-    }
-
-    const savedStamina =
-    localStorage.getItem("playerStamina");
-
-    const savedMoney =
-    localStorage.getItem("playerMoney");
-
-    const savedMorale =
-    localStorage.getItem("playerMorale");
-
-    const savedTension =
-    localStorage.getItem("playerTension");
-
-    const savedFuel =
-    localStorage.getItem("carFuel");
-
-    const savedDistance =
-    localStorage.getItem(
-        "carDistanceRemaining"
-    );
-
-    const savedDay =
-    localStorage.getItem("playerDay");
-
-    if (savedStamina !== null) {
-        player.stamina =
-        parseInt(savedStamina);
-    }
-
-    if (savedMoney !== null) {
-        player.money =
-        parseInt(savedMoney);
-    }
-
-    if (savedMorale !== null) {
-        player.morale =
-        parseInt(savedMorale);
-    }
-
-    if (savedTension !== null) {
-        player.tension =
-        parseInt(savedTension);
-    }
-
-    if (savedFuel !== null) {
-        car.fuel =
-        parseInt(savedFuel);
-    }
-
-    if (savedDistance !== null) {
-        car.distanceRemaining =
-        parseInt(savedDistance);
-    }
-
-    if (savedDay !== null) {
-        player.day = 
-        parseInt(savedDay);
-    }
-
-}

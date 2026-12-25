@@ -26,9 +26,9 @@ function setMoving(moving){
 
 // Put the chosen driver behind the wheel: image, then position and size.
 const drivers = {
-    "0": ["images/driver-compass.webp", 264, 51, 143, 320],
-    "1": ["images/driver-mustachio.webp", 236, 46, 170, 295],
-    "2": ["images/driver-milo.webp", 236, 50, 140, 311]
+    "0": ["../images/driver-compass.webp", 264, 51, 143, 320],
+    "1": ["../images/driver-mustachio.webp", 236, 46, 170, 295],
+    "2": ["../images/driver-milo.webp", 236, 50, 140, 311]
 };
 
 const driver = drivers[localStorage.getItem("selectedCharacterID")] || drivers["2"];
@@ -174,7 +174,7 @@ resumeButton.addEventListener('click', function(){
 });
 
 pauseToHomeButton.addEventListener('click', function(){
-    window.location.href = "index.html";
+    window.location.href = "../../index.html";
 });
 
 if (mobileDriveButton) {

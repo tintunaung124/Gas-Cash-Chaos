@@ -13,19 +13,4 @@ document.getElementById("DestinationValue").textContent =
     Math.round(trip * 100) + "%";
 document.documentElement.style.setProperty("--trip", trip);
 
-// A new trip starts with full stats. The chosen driver is kept.
-document.querySelector(".Again").addEventListener("click", function () {
-
-    [
-        "playerStamina",
-        "playerMoney",
-        "playerMorale",
-        "playerTension",
-        "playerDay",
-        "carFuel",
-        "carDistanceRemaining",
-        "tripOver",
-        "eventInProgress"
-    ].forEach(key => localStorage.removeItem(key));
-
-});
+document.querySelector(".Again").addEventListener("click", resetTrip);

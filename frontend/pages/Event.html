@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event!</title>
-    <link rel="icon" href="images/icon.svg">
-    <link rel="stylesheet" href="css/Dashboard.css">
-    <link rel="stylesheet" href="css/Events.css">
+    <link rel="icon" href="../images/icon.svg">
+    <link rel="stylesheet" href="../css/Dashboard.css">
+    <link rel="stylesheet" href="../css/Events.css">
 </head>
 <body>
 
@@ -60,8 +60,8 @@
             <div class="Panel Day">Day <span id="DayValue">1</span></div>
         </div>
 
-        <img class="Driver" src="images/point-milo.webp" alt="">
-        <img class="Driver DriverRight" src="images/point-milo.webp" alt="">
+        <img class="Driver" src="../images/point-milo.webp" alt="">
+        <img class="Driver DriverRight" src="../images/point-milo.webp" alt="">
 
         <article class="Story">
             <h1 id="event-title"></h1>
@@ -71,13 +71,14 @@
         <nav id="choices" aria-label="Your choices"></nav>
     </main>
 
-    <script src="./js/player.js"></script>
-    <script src="./js/car.js"></script>
-    <script src="./js/DataStorage.js"></script>
-    <script src="./js/ui.js"></script>
-    <script src="./js/EventLoop&Stats.js"></script>
-    <script src="./js/main.js"></script>
-    <script src="./js/event.js"></script>
+    <script src="../../backend/models/player.js"></script>
+    <script src="../../backend/models/car.js"></script>
+    <script src="../../backend/data/events.js"></script>
+    <script src="../../backend/storage.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../../backend/gameRules.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/event.js"></script>
 
 </body>
 </html>

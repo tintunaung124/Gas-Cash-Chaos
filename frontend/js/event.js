@@ -1,8 +1,8 @@
 // The chosen driver stands on both sides of the story. Milo steps in if nobody was picked.
 const driverPictures = {
-    "0": "images/point-compass.webp",
-    "1": "images/point-mustachio.webp",
-    "2": "images/point-milo.webp"
+    "0": "../images/point-compass.webp",
+    "1": "../images/point-mustachio.webp",
+    "2": "../images/point-milo.webp"
 };
 
 const characterID =

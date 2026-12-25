@@ -1,5 +1,7 @@
 # Gas, Cash & Chaos
 
+![Demo: pick a driver, start the trip, drive, and choose what to do at a free buffet](docs/demo.gif)
+
 Gas, Cash & Chaos is a browser-based road-trip game built with HTML, CSS, and JavaScript.
 
 You are the only driver available for a summer trip to the beach. Keep the car moving, respond to random events, and manage fuel, money, stamina, morale, and tension until you reach the destination.
@@ -44,20 +46,25 @@ Play the live version of the game at [Gas, Cash & Chaos on GitHub Pages](https:/
 
 ## Project structure
 
+The code is split into two parts. The **frontend** is everything the player sees and clicks. The **backend** is the game logic: the events, the rules, the stats, and the saved trip.
+
+There is no server. Both parts run in the browser, so the game works on GitHub Pages and by opening `index.html`.
+
 ```text
 Gas-Cash-Chaos/
-|-- index.html          # Main menu
-|-- Avatar.html         # Character selection
-|-- Prologue.html       # Story introduction
-|-- Game.html           # Driving screen
-|-- Event.html          # Random event screen
-|-- Gallery.html        # All endings
-|-- Info.html           # In-game instructions
-|-- Win.html            # Successful ending
-|-- GameOverPages/      # Loss endings
-|-- css/                # Page styles
-|-- fonts/              # Lettering
-|-- images/             # Game art and interface assets
-`-- js/                 # Game logic and browser storage
+|-- index.html              # Main menu (stays here so GitHub Pages can find it)
+|-- frontend/
+|   |-- pages/              # Avatar, Prologue, Game, Event, Gallery, Info, Win
+|   |   `-- GameOverPages/  # The five losing endings
+|   |-- css/                # Page styles
+|   |-- js/                 # Buttons, driving, typing text, and other screen behavior
+|   |-- images/             # Characters, scenery, clouds, and event pictures
+|   `-- fonts/              # Lettering
+|-- backend/
+|   |-- data/events.js      # Every event, its choices, and their effects
+|   |-- models/             # Starting stats for the player and the car
+|   |-- gameRules.js        # Picks events, applies choices, and checks for endings
+|   `-- storage.js          # Saves, loads, and resets the trip (localStorage)
+|-- docs/demo.gif           # The demo at the top of this page
+`-- README.md
 ```
-

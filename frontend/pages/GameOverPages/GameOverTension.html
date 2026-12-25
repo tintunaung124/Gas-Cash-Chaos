@@ -3,20 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>You made it!</title>
-    <link rel="icon" href="images/icon.svg">
-    <link rel="stylesheet" href="./css/Dashboard.css">
-    <link rel="stylesheet" href="./css/GameOver.css">
-    <link rel="stylesheet" href="./css/GameWin.css">
+    <title>Game Over</title>
+    <link rel="icon" href="../../images/icon.svg">
+    <link rel="stylesheet" href="../../css/Dashboard.css">
+    <link rel="stylesheet" href="../../css/GameOver.css">
 </head>
 <body>
 
     <main class="Ending">
-        <img class="EndingPicture" src="./images/GameWin.webp" alt="The crew cheer beside the van at the beach.">
+        <img class="EndingPicture" src="../../images/GameOverTension.webp" alt="The crew shout at each other in front of the battered van.">
 
         <div class="EndingStory">
-            <h1>You <br>made it!</h1>
-            <p class="Reason">You have reached your destination!</p>
+            <h1>Game <br>Over</h1>
+            <p class="Reason">Max tension reached!</p>
 
             <div class="Panel destination">
                 <div class="TripLabel"><span>Day <span id="DayValue">1</span></span> <span>Beach <span id="DestinationValue">0%</span></span></div>
@@ -27,13 +26,14 @@
             </div>
 
             <nav class="EndingButtons">
-                <a class="Again" href="./Game.html">Drive again</a>
-                <a href="./index.html">Main menu</a>
+                <a class="Again" href="../Game.html">Try again</a>
+                <a href="../../../index.html">Main menu</a>
             </nav>
         </div>
     </main>
 
-    <script src="./js/ending.js"></script>
+    <script src="../../../backend/storage.js"></script>
+    <script src="../../js/ending.js"></script>
 
 </body>
 </html>
