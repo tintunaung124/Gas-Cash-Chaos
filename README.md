@@ -66,5 +66,6 @@ Gas-Cash-Chaos/
 |   |-- gameRules.js        # Picks events, applies choices, and checks for endings
 |   `-- storage.js          # Saves, loads, and resets the trip (localStorage)
 |-- docs/demo.gif           # The demo at the top of this page
+|-- linkedin/               # Gameplay videos and thumbnail for LinkedIn
 `-- README.md
 ```
