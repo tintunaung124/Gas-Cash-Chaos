@@ -57,7 +57,7 @@ Gas-Cash-Chaos/
 |   |-- pages/              # Avatar, Prologue, Game, Event, Gallery, Info, Win
 |   |   `-- GameOverPages/  # The five losing endings
 |   |-- css/                # Page styles
-|   |-- js/                 # Buttons, driving, typing text, and other screen behavior
+|   |-- js/                 # Buttons, driving, typing text, click sound, and other screen behavior
 |   |-- images/             # Characters, scenery, clouds, and event pictures
 |   `-- fonts/              # Lettering
 |-- backend/
