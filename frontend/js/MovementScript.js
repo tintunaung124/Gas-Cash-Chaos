@@ -53,19 +53,11 @@ function startMovement(){
     clearTimeout(inertiaTimer);
 
     inertiaTimer = setTimeout(function(){
-
-        if (isPaused) return;
-
         setMoving(true);
-
         instruction.classList.add('fade-out');
     }, 100);
 
-    eventTimer = setTimeout(function(){
-        if (!isPaused){
-            triggerEvent();
-        }
-    }, Math.max(0, timeToEvent));
+    eventTimer = setTimeout(triggerEvent, Math.max(0, timeToEvent));
 }
 
 function stopMovement(){
@@ -79,8 +71,7 @@ function stopMovement(){
 
     inertiaTimer = setTimeout(function(){
         setMoving(false);
-
-        instruction.classList.remove('fade-out');    
+        instruction.classList.remove('fade-out');
     }, 400);
 }
 
@@ -110,12 +101,10 @@ function resumeGame(){
     instruction.classList.remove("fade-out");
 }
 
-function triggerPause(){
-    if(eventActive) return;
-
-    if(isPaused){
+function togglePause(){
+    if (isPaused){
         resumeGame();
-    } else{
+    } else {
         pauseGame();
     }
 }
@@ -164,31 +153,24 @@ window.addEventListener('pageshow', function(event){
 
 document.addEventListener('keydown', function(event){
     if (event.key === "Escape"){
-        triggerPause();
-        return;
+        togglePause();
     }
-})
-
-resumeButton.addEventListener('click', function(){
-    resumeGame();
 });
+
+resumeButton.addEventListener('click', resumeGame);
 
 pauseToHomeButton.addEventListener('click', function(){
     window.location.href = "../../index.html";
 });
 
-if (mobileDriveButton) {
-    mobileDriveButton.addEventListener('pointerdown', function(event){
-        event.preventDefault();
-        mobileDriveButton.setPointerCapture(event.pointerId);
-        startMovement();
-    });
+mobileDriveButton.addEventListener('pointerdown', function(event){
+    event.preventDefault();
+    mobileDriveButton.setPointerCapture(event.pointerId);
+    startMovement();
+});
 
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(eventName){
-        mobileDriveButton.addEventListener(eventName, stopMovement);
-    });
-}
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(eventName){
+    mobileDriveButton.addEventListener(eventName, stopMovement);
+});
 
-if (mobilePauseButton) {
-    mobilePauseButton.addEventListener('click', triggerPause);
-}
+mobilePauseButton.addEventListener('click', togglePause);

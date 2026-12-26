@@ -215,12 +215,9 @@ body {
     .Stats svg { width: 22px; }
 
     .StatValue {
-        grid-area: 1 / 2;
         min-width: 0;
         font-size: 17px;
     }
-
-    .Bar { grid-area: 2 / 2; }
 
     .Scene {
         flex: 1 0 24svh;
@@ -228,7 +225,6 @@ body {
     }
 
     #game-container {
-        flex: 1 0 auto;
         padding: 16px;
         justify-content: flex-start;
     }

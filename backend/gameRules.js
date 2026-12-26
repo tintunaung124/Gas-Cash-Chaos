@@ -1,204 +1,106 @@
-const min_Stat = 0;
-
-const max_Stat = 100;
-
-function fixStats() {
-
-    player.stamina =
-    Math.max(min_Stat, Math.min(max_Stat, player.stamina));
-
-    player.morale =
-    Math.max(min_Stat, Math.min(max_Stat, player.morale));
-
-    player.tension =
-    Math.max(min_Stat,Math.min(max_Stat, player.tension));
-
-    car.fuel =
-    Math.max(min_Stat,Math.min(max_Stat, car.fuel));
-
-    car.distanceRemaining =
-    Math.max(min_Stat,car.distanceRemaining);
-}
-
-const baseDrain = {
+// What every finished event costs, on top of the choice itself.
+const travelDay = {
     stamina: -10,
     morale: -10,
     money: -10,
     fuel: -10,
-    tension: 10
+    tension: 10,
+    distanceRemaining: -100,
+    day: 1
 };
 
-function applyBaseDrain() {
+function clampStat(value) {
+    return Math.max(0, Math.min(100, value));
+}
 
-    player.stamina += baseDrain.stamina;
-    player.morale += baseDrain.morale;
-    player.money += baseDrain.money;
-    player.tension += baseDrain.tension;
+// Money is the only stat without a cap.
+function fixStats() {
+    player.stamina = clampStat(player.stamina);
+    player.morale = clampStat(player.morale);
+    player.tension = clampStat(player.tension);
+    car.fuel = clampStat(car.fuel);
+    car.distanceRemaining = Math.max(0, car.distanceRemaining);
+}
 
-    car.fuel += baseDrain.fuel;
+function applyEffect(effect) {
+    for (const [stat, amount] of Object.entries(effect)) {
+        statOwner(stat)[stat] += amount;
+    }
 
+    fixStats();
+    updateStats();
 }
 
 // Endings replace the page, so the Back button can't return to a finished event.
 // "tripOver" is cleared when a new trip starts.
 function endTrip(page) {
-
     localStorage.setItem("tripOver", page);
-
     window.location.replace(page);
+}
 
+function findLosingStat() {
+    if (car.fuel <= 0) return "Fuel";
+    if (player.money <= 0) return "Money";
+    if (player.stamina <= 0) return "Stamina";
+    if (player.morale <= 0) return "Morale";
+    if (player.tension >= 100) return "Tension";
+
+    return null;
 }
 
 function checkGameOver() {
+    const losingStat = findLosingStat();
 
-    if (car.fuel <= 0) {
+    if (!losingStat) return false;
 
-        endTrip("GameOverPages/GameOverFuel.html");
-
-        return true;
-
-    }
-
-    if (player.money <= 0) {
-
-        endTrip("GameOverPages/GameOverMoney.html");
-
-        return true;
-
-    }
-
-    if (player.stamina <= 0) {
-
-        endTrip("GameOverPages/GameOverStamina.html");
-
-        return true;
-
-    }
-
-    if (player.morale <= 0) {
-
-        endTrip("GameOverPages/GameOverMorale.html");
-
-        return true;
-
-    }
-
-    if (player.tension >= 100) {
-
-        endTrip("GameOverPages/GameOverTension.html");
-
-        return true;
-
-    }
-
-    return false;
+    endTrip(`GameOverPages/GameOver${losingStat}.html`);
+    return true;
 }
 
 function checkWin() {
+    if (car.distanceRemaining > 0) return false;
 
-    if (car.distanceRemaining <= 0) {
-
-        car.distanceRemaining = 0;
-
-        savePlayerData();
-
-        endTrip("Win.html");
-
-        return true;
-
-    }
-
-    return false;
-
+    endTrip("Win.html");
+    return true;
 }
 
-function applyEffect(effect) {
+function pickEvent() {
+    // Refreshing the page brings back the same event, so a bad one can't be dodged.
+    const waitingTitle = localStorage.getItem("eventInProgress");
+    const waitingEvent = gameEvents.find(event => event.title === waitingTitle);
 
-    for (const statName in effect) {
+    if (waitingEvent) return waitingEvent;
 
-        const statValue =
-        effect[statName];
+    const lastTitle = localStorage.getItem("lastEvent");
+    const freshEvents = gameEvents.filter(event => event.title !== lastTitle);
 
-        if (statName in player) {
-
-            player[statName] +=
-            statValue;
-
-        }
-
-        else if (statName in car) {
-
-            car[statName] +=
-            statValue;
-
-        }
-
-    }
-
-    fixStats();
-
-    updateStats();
-
+    return freshEvents[Math.floor(Math.random() * freshEvents.length)];
 }
 
 async function nextEvent() {
+    await new Promise(resolve => setTimeout(resolve, 400));
 
-    document.body.classList.add(
-        "fade-out"
-    );
+    const event = pickEvent();
 
-    await new Promise(resolve =>
+    localStorage.setItem("eventInProgress", event.title);
 
-        setTimeout(resolve, 400)
-
-    );
-
-    // Refreshing the page brings back the same event, so a bad one can't be dodged.
-    const waitingEvent = gameEvents.find(event =>
-        event.title === localStorage.getItem("eventInProgress")
-    );
-
-    const lastTitle = localStorage.getItem("lastEvent");
-
-    let randomEvent = waitingEvent;
-
-    while (!randomEvent || (!waitingEvent && randomEvent.title === lastTitle)) {
-
-        const randomIndex =
-
-        Math.floor(
-            Math.random() * gameEvents.length
-        );
-
-        randomEvent =
-        gameEvents[randomIndex];
-
-    }
-
-    localStorage.setItem("eventInProgress", randomEvent.title);
-
-    await showEvent(randomEvent);
-
-    document.body.classList.remove(
-        "fade-out"
-    );
-
+    await showEvent(event);
 }
 
-function completeEventProgress() {
+function handleChoice(event, choice) {
+    // This event is settled. The next one will be a different one.
+    localStorage.setItem("lastEvent", event.title);
+    localStorage.removeItem("eventInProgress");
 
-    car.distanceRemaining -= 100;
+    applyEffect(choice.effect);
 
-    player.day += 1;
+    if (checkGameOver()) return;
 
-    applyBaseDrain();
-
-    fixStats();
-
-    updateStats();
-
+    applyEffect(travelDay);
     savePlayerData();
 
-    checkWin();
+    if (checkGameOver() || checkWin()) return;
 
+    clearEventUI();
+    window.location.replace("Game.html");
 }

@@ -1,10 +1,6 @@
-class Car {
+const totalDistance = 700;
 
-    constructor() {
-        this.fuel = 100;
-        this.distanceRemaining = 700;
-    }
-
-}
-
-const car = new Car();
+const car = {
+    fuel: 100,
+    distanceRemaining: totalDistance
+};

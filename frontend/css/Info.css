@@ -1,48 +1,6 @@
 /* How to play: topics on the left, the chosen one on the right.
-   Colours and lettering come from Dashboard.css. */
-
-body {
-    display: grid;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 20px;
-    overflow: auto;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: url(../images/desert-sunset.svg) center / cover;
-}
-
-#backButton {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    height: 52px;
-    padding: 4px 20px 0;
-    border: 3px solid var(--ink);
-    border-radius: 10px;
-    background: var(--sign-green);
-    box-shadow: inset 0 0 0 3px var(--sign-green), inset 0 0 0 5px var(--cream);
-    color: var(--cream);
-    font-size: 21px;
-    text-decoration: none;
-}
-
-#backButton svg {
-    height: 16px;
-    margin-top: -4px;
-    fill: currentColor;
-}
-
-#backButton:hover { background: #084f33; }
-#backButton:active { transform: translateY(2px); }
+   Colours and lettering come from Dashboard.css,
+   the desert and the menu sign from Board.css. */
 
 /* the board */
 
@@ -194,16 +152,7 @@ kbd,
     .ForTouch { display: inline; }
 }
 
-/* smaller windows: the menu sign sits above the board */
-
 @media (max-width: 1000px) {
-    body {
-        grid-template-rows: auto 1fr;
-        gap: 16px;
-        padding: 14px;
-    }
-
-    #backButton { position: static; justify-self: start; }
     .InfoPage { width: min(100%, 860px); padding: 20px; }
     .InfoLayout { grid-template-columns: 150px 1fr; gap: 18px; }
     .info-btn { font-size: 18px; }

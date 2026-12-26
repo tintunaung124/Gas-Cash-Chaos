@@ -74,8 +74,6 @@
     z-index: 2;
 
     will-change: transform;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
 }
 
 .bird-container--one{

@@ -1,13 +1,6 @@
-
-
-function initGame() {
-
+window.onload = function () {
     loadPlayerData();
-
     updateStats();
-
+    checkGameOver();
     nextEvent();
-
-}
-
-window.onload = initGame;
+};

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event!</title>
     <link rel="icon" href="../images/icon.svg">
+    <link rel="stylesheet" href="../css/Base.css">
     <link rel="stylesheet" href="../css/Dashboard.css">
     <link rel="stylesheet" href="../css/Events.css">
 </head>
@@ -17,36 +18,35 @@
     <main id="game-container">
         <div class="GameUI">
             <div class="Panel StatPanel">
-            <div id="FuelStats" class="Stats">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#f04a23" d="M8 14 L16 6 H34 V42 H8 Z"/><path class="line" d="M14 22 L28 36 M28 22 L14 36 M19 11 H29"/></svg>
-                <span class="StatName">Fuel</span>
-                <span id="FuelValue" class="StatValue"></span>
-                <span class="Bar"><i id="FuelBar"></i></span>
-            </div>
-            <div id="StaminaStats" class="Stats">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ff7ab8" d="M24 42 C4 28 3 18 7 12 C12 5 21 7 24 14 C27 7 36 5 41 12 C45 18 44 28 24 42 Z"/></svg>
-                <span class="StatName">Stamina</span>
-                <span id="StaminaValue" class="StatValue"></span>
-                <span class="Bar"><i id="StaminaBar"></i></span>
-            </div>
-            <div id="MoraleStats" class="Stats">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ink" cx="24" cy="24" r="18" fill="#ffc933"/><path class="line" d="M17 18 V21 M31 18 V21 M14 28 C18 36 30 36 34 28"/></svg>
-                <span class="StatName">Morale</span>
-                <span id="MoraleValue" class="StatValue"></span>
-                <span class="Bar"><i id="MoraleBar"></i></span>
-            </div>
-            <div id="MoneyStats" class="Stats">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="ink" x="4" y="11" width="40" height="26" rx="4" fill="#6fce57"/><circle class="line" cx="24" cy="24" r="6"/></svg>
-                <span class="StatName">Money</span>
-                <span id="MoneyValue" class="StatValue"></span>
-            
-            </div>
-            <div id="TensionStats" class="Stats">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ffe24a" d="M28 4 L10 27 H22 L18 44 L38 19 H26 Z"/></svg>
-                <span class="StatName">Tension</span>
-                <span id="TensionValue" class="StatValue"></span>
-                <span class="Bar"><i id="TensionBar"></i></span>
-            </div>
+                <div id="FuelStats" class="Stats">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#f04a23" d="M8 14 L16 6 H34 V42 H8 Z"/><path class="line" d="M14 22 L28 36 M28 22 L14 36 M19 11 H29"/></svg>
+                    <span class="StatName">Fuel</span>
+                    <span id="FuelValue" class="StatValue"></span>
+                    <span class="Bar"><i id="FuelBar"></i></span>
+                </div>
+                <div id="StaminaStats" class="Stats">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ff7ab8" d="M24 42 C4 28 3 18 7 12 C12 5 21 7 24 14 C27 7 36 5 41 12 C45 18 44 28 24 42 Z"/></svg>
+                    <span class="StatName">Stamina</span>
+                    <span id="StaminaValue" class="StatValue"></span>
+                    <span class="Bar"><i id="StaminaBar"></i></span>
+                </div>
+                <div id="MoraleStats" class="Stats">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ink" cx="24" cy="24" r="18" fill="#ffc933"/><path class="line" d="M17 18 V21 M31 18 V21 M14 28 C18 36 30 36 34 28"/></svg>
+                    <span class="StatName">Morale</span>
+                    <span id="MoraleValue" class="StatValue"></span>
+                    <span class="Bar"><i id="MoraleBar"></i></span>
+                </div>
+                <div id="MoneyStats" class="Stats">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="ink" x="4" y="11" width="40" height="26" rx="4" fill="#6fce57"/><circle class="line" cx="24" cy="24" r="6"/></svg>
+                    <span class="StatName">Money</span>
+                    <span id="MoneyValue" class="StatValue"></span>
+                </div>
+                <div id="TensionStats" class="Stats">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" fill="#ffe24a" d="M28 4 L10 27 H22 L18 44 L38 19 H26 Z"/></svg>
+                    <span class="StatName">Tension</span>
+                    <span id="TensionValue" class="StatValue"></span>
+                    <span class="Bar"><i id="TensionBar"></i></span>
+                </div>
             </div>
 
             <div class="Panel destination">

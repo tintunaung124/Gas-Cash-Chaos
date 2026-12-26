@@ -1,0 +1,48 @@
+/* Shared by every page: font, colours and the ink outlines of the drawings. */
+
+@font-face {
+    font-family: "Overpass";
+    src: url(../fonts/Overpass-ExtraBold.woff2) format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+
+:root {
+    --ink: #1d1216;
+    --sky: #ffc933;
+    --pink: #ee1a8c;
+    --sign-green: #0b6b45;
+    --cream: #fff6d8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* phones: no double-tap zoom or grey flash on buttons */
+a, button, label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* full-window drawings on the main menu and Avatar.html */
+
+.scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ink {
+    stroke: var(--ink);
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
