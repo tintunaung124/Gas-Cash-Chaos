@@ -7,9 +7,13 @@
     const noise = audio.createBuffer(1, audio.sampleRate * seconds, audio.sampleRate);
     const samples = noise.getChannelData(0);
 
+    // Fixed noise instead of Math.random(), so every click on every page sounds the same.
+    let seed = 1;
+
     for (let i = 0; i < samples.length; i++) {
+        seed = (seed * 16807) % 2147483647;
         const fade = Math.exp(-i / audio.sampleRate / 0.004);
-        samples[i] = (Math.random() * 2 - 1) * fade;
+        samples[i] = (seed / 2147483647 * 2 - 1) * fade;
     }
 
     function tick(pitch, volume) {
