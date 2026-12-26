@@ -69,3 +69,8 @@ Gas-Cash-Chaos/
 |-- linkedin/               # Gameplay videos and thumbnail for LinkedIn
 `-- README.md
 ```
+
+## Contributors
+
+- [tintunaung124](https://github.com/tintunaung124)
+- Edga Thiha
