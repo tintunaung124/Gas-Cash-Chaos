@@ -72,5 +72,5 @@ Gas-Cash-Chaos/
 
 ## Contributors
 
-- [tintunaung124](https://github.com/tintunaung124)
-- Edga Thiha
+- [Tin Tun Aung](https://github.com/tintunaung124)
+- [Edga Thiha](https://github.com/edgathiha)
